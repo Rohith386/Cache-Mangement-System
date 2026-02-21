@@ -1,0 +1,22 @@
+package com.dao;
+
+import com.util.DBConnection;
+import java.sql.*;
+
+public class CacheLogDAO{
+
+    public void logEviction(String cacheType, int key, String reason) {
+        try {
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(
+                "INSERT INTO cache_logs(cache_type, evicted_key, reason, evicted_at) VALUES (?,?,?,NOW())"
+            );
+            ps.setString(1, cacheType);
+            ps.setInt(2, key);
+            ps.setString(3, reason);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
